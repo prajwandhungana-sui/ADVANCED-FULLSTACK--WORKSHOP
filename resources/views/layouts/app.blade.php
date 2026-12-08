@@ -39,10 +39,7 @@
     </style>
 </head>
 <body>
-    <nav>
-        <a href="{{ route('students.index') }}">Students</a>
-        <a href="{{ route('courses.index') }}">Courses</a>
-    </nav>
+    <x-navbar />
     <main>
         @if(session('success'))
             <div class="success">{{ session('success') }}</div>

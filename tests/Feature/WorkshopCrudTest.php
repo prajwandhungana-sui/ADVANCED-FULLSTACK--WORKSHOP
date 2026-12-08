@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Course;
 use App\Models\Student;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -13,6 +14,8 @@ class WorkshopCrudTest extends TestCase
 
     public function test_student_crud(): void
     {
+        $this->actingAs(User::factory()->create());
+
         $this->post('/students', [
             'name' => 'Test Student',
             'email' => 'test@example.com',
@@ -39,6 +42,8 @@ class WorkshopCrudTest extends TestCase
 
     public function test_course_crud(): void
     {
+        $this->actingAs(User::factory()->create());
+
         $this->post('/courses', [
             'name' => 'Laravel Basics',
             'description' => 'Learn Laravel',
@@ -67,6 +72,8 @@ class WorkshopCrudTest extends TestCase
 
     public function test_student_validation(): void
     {
+        $this->actingAs(User::factory()->create());
+
         $this->post('/students', [
             'name' => '',
             'email' => 'not-an-email',
@@ -76,6 +83,8 @@ class WorkshopCrudTest extends TestCase
 
     public function test_course_validation(): void
     {
+        $this->actingAs(User::factory()->create());
+
         $this->post('/courses', [
             'name' => '',
             'duration' => 0,
