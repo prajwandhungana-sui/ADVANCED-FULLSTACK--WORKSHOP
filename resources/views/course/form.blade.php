@@ -25,5 +25,6 @@
     </select>
 </div>
 <div class="field">
+    <input type="hidden" name="is_active" value="0">
     <label><input type="checkbox" name="is_active" value="1" @checked(old('is_active', ($course->is_active ?? true))) style="width:auto"> Course is active</label>
 </div>

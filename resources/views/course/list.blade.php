@@ -4,7 +4,7 @@
 <div class="card">
     <div class="header">
         <h1>Courses</h1>
-        <a class="button" href="/course/create">Create Course</a>
+        <a class="button" href="{{ route('courses.create') }}">Create Course</a>
     </div>
     <div class="table-wrap">
         <table>
@@ -20,9 +20,9 @@
                     <td>{{ $course->is_active ? 'Active' : 'Inactive' }}</td>
                     <td>
                         <div class="actions">
-                            <a class="button" href="/courses/{{ $course->id }}">View</a>
-                            <a class="button secondary" href="/courses/{{ $course->id }}/edit">Edit</a>
-                            <form class="inline" action="/courses/{{ $course->id }}" method="POST" onsubmit="return confirm('Delete this course?')">
+                            <a class="button" href="{{ route('courses.show', $course) }}">View</a>
+                            <a class="button secondary" href="{{ route('courses.edit', $course) }}">Edit</a>
+                            <form class="inline" action="{{ route('courses.destroy', $course) }}" method="POST" onsubmit="return confirm('Delete this course?')">
                                 @csrf
                                 @method('DELETE')
                                 <button class="danger" type="submit">Delete</button>

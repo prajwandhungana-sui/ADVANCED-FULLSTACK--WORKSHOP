@@ -4,7 +4,7 @@
 <div class="card">
     <div class="header">
         <h1>Students</h1>
-        <a class="button" href="/student/create">Create Student</a>
+        <a class="button" href="{{ route('students.create') }}">Create Student</a>
     </div>
     <div class="table-wrap">
         <table>
@@ -18,9 +18,9 @@
                     <td>{{ $student->phone }}</td>
                     <td>
                         <div class="actions">
-                            <a class="button" href="/students/{{ $student->id }}">View</a>
-                            <a class="button secondary" href="/students/{{ $student->id }}/edit">Edit</a>
-                            <form class="inline" action="/students/{{ $student->id }}" method="POST" onsubmit="return confirm('Delete this student?')">
+                            <a class="button" href="{{ route('students.show', $student) }}">View</a>
+                            <a class="button secondary" href="{{ route('students.edit', $student) }}">Edit</a>
+                            <form class="inline" action="{{ route('students.destroy', $student) }}" method="POST" onsubmit="return confirm('Delete this student?')">
                                 @csrf
                                 @method('DELETE')
                                 <button class="danger" type="submit">Delete</button>

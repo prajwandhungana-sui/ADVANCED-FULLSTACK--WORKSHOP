@@ -16,5 +16,5 @@
 </div>
 <div class="field">
     <label for="date_of_birth">Date of Birth</label>
-    <input id="date_of_birth" type="date" name="date_of_birth" value="{{ old('date_of_birth', $student->date_of_birth ?? '') }}">
+    <input id="date_of_birth" type="date" name="date_of_birth" value="{{ old('date_of_birth', isset($student) ? $student->date_of_birth?->format('Y-m-d') : '') }}">
 </div>

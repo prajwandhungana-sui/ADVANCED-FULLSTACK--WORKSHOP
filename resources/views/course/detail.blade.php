@@ -11,8 +11,8 @@
     <p><strong>Difficulty:</strong> {{ $course->difficulty }}</p>
     <p><strong>Status:</strong> {{ $course->is_active ? 'Active' : 'Inactive' }}</p>
     <div class="actions">
-        <a class="button" href="/courses/{{ $course->id }}/edit">Edit Course</a>
-        <a class="button secondary" href="/courses">Back to Courses</a>
+        <a class="button" href="{{ route('courses.edit', $course) }}">Edit Course</a>
+        <a class="button secondary" href="{{ route('courses.index') }}">Back to Courses</a>
     </div>
 </div>
 @endsection

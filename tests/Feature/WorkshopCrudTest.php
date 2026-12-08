@@ -13,7 +13,7 @@ class WorkshopCrudTest extends TestCase
 
     public function test_student_crud(): void
     {
-        $this->post('/student', [
+        $this->post('/students', [
             'name' => 'Test Student',
             'email' => 'test@example.com',
             'phone' => '123456789',
@@ -39,7 +39,7 @@ class WorkshopCrudTest extends TestCase
 
     public function test_course_crud(): void
     {
-        $this->post('/course', [
+        $this->post('/courses', [
             'name' => 'Laravel Basics',
             'description' => 'Learn Laravel',
             'duration' => 8,
@@ -67,7 +67,7 @@ class WorkshopCrudTest extends TestCase
 
     public function test_student_validation(): void
     {
-        $this->post('/student', [
+        $this->post('/students', [
             'name' => '',
             'email' => 'not-an-email',
             'phone' => '',
@@ -76,7 +76,7 @@ class WorkshopCrudTest extends TestCase
 
     public function test_course_validation(): void
     {
-        $this->post('/course', [
+        $this->post('/courses', [
             'name' => '',
             'duration' => 0,
             'fee' => -1,

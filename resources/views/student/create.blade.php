@@ -4,7 +4,7 @@
 <div class="card">
     <div class="header"><h1>Create Student</h1></div>
     @include('partials.errors')
-    <form action="/student" method="POST">
+    <form action="{{ route('students.store') }}" method="POST">
         @csrf
         @include('student.form')
         <button type="submit">Create Student</button>
