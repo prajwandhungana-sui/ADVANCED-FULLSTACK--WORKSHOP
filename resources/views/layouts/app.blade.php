@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Training Institute')</title>
     <style>
         :root {
@@ -250,6 +251,21 @@
         .cell-secondary { display: block; margin-top: 3px; color: var(--muted); font-size: .8rem; }
         .actions { display: flex; align-items: center; gap: 7px; }
         .actions form { margin: 0; }
+        .search-toolbar { padding: 18px 26px; border-bottom: 1px solid var(--line); background: #fbfcff; }
+        .search-field { max-width: 420px; }
+        .search-field input {
+            display: block;
+            width: 100%;
+            min-height: 47px;
+            padding: 0 14px;
+            border: 1px solid #dbe3ef;
+            border-radius: 11px;
+            color: var(--ink);
+            background: #fff;
+        }
+        .search-field input:focus { border-color: #7897f5; box-shadow: 0 0 0 4px rgba(49, 95, 232, .1); outline: none; }
+        .student-pagination { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 18px 26px; border-top: 1px solid var(--line); }
+        .student-pagination button:disabled { color: #9aa4b5; background: #eef2f7; box-shadow: none; cursor: not-allowed; }
         .empty-cell { padding: 44px 20px !important; color: var(--muted) !important; text-align: center; }
         .empty-state { display: grid; justify-items: center; padding: 54px 24px; text-align: center; }
         .empty-icon, .detail-icon {
