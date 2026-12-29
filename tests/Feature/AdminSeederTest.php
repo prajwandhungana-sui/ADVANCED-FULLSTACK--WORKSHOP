@@ -20,4 +20,19 @@ class AdminSeederTest extends TestCase
         $this->assertSame('admin', $admin->role);
         $this->assertTrue(Hash::check('Admin@123', $admin->password));
     }
+
+    public function test_rerunning_seeder_preserves_existing_admin_password(): void
+    {
+        $admin = User::factory()->create([
+            'email' => 'admin@example.com',
+            'password' => 'existing-admin-password',
+        ]);
+
+        $this->seed(AdminSeeder::class);
+
+        $admin->refresh();
+
+        $this->assertSame('admin', $admin->role);
+        $this->assertTrue(Hash::check('existing-admin-password', $admin->password));
+    }
 }
